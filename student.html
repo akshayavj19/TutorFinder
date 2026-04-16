@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Find Tutors</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            display:flex;
+            justify-content:space-between;
+            align-items: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        .card h3 {
+            margin: 0;
+            color: #4CAF50;
+        }
+
+        .card p {
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin-top: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            background: #4CAF50;
+            color: white;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .filter {
+            margin-bottom: 20px;
+        }
+
+        #requestPage {
+            display:none;
+            padding:20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Tutor Connect</h2>
+    <!-- ✅ FIXED BUTTON -->
+    <button onclick="goHome()">Back to Home</button>
+</header>
+
+<!-- HOME PAGE -->
+<div class="container" id="homePage">
+    <h2>Available Tutors</h2>
+
+    <div class="filter">
+        <select id="subjectFilter" onchange="filterTutors()">
+            <option value="all">All Subjects</option>
+            <option value="Maths">Maths</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+        </select>
+    </div>
+
+    <div id="tutorList"></div>
+</div>
+
+<!-- REQUEST PAGE -->
+<div id="requestPage">
+    <h2>Send Request</h2>
+    <p id="tutorName"></p>
+
+    <input type="text" id="studentName" placeholder="Your Name">
+    <input type="text" id="studentClass" placeholder="Your Class">
+    <textarea id="message" placeholder="Write your message..."></textarea>
+
+    <button onclick="sendRequest()">Send Request</button>
+</div>
+
+<script>
+const tutors = [
+    {name:"Rahul", subject:"Maths", location:"Kochi", mode:"Online", rate:300},
+    {name:"Anjali", subject:"Physics", location:"Ernakulam", mode:"Offline", rate:400},
+    {name:"Arun", subject:"Chemistry", location:"Aluva", mode:"Online", rate:350},
+    {name:"Meera", subject:"Maths", location:"Kochi", mode:"Offline", rate:450},
+    {name:"Vishnu", subject:"Physics", location:"Thrippunithura", mode:"Online", rate:300},
+    {name:"Sneha", subject:"Chemistry", location:"Edappally", mode:"Offline", rate:500},
+    {name:"Kiran", subject:"Maths", location:"Kalamassery", mode:"Online", rate:250},
+    {name:"Asha", subject:"Physics", location:"Fort Kochi", mode:"Offline", rate:600},
+    {name:"Nikhil", subject:"Chemistry", location:"Angamaly", mode:"Online", rate:350},
+    {name:"Divya", subject:"Maths", location:"Vyttila", mode:"Offline", rate:400}
+];
+
+let selectedTutor = "";
+
+// Display tutors
+function displayTutors(list) {
+    const container = document.getElementById("tutorList");
+    container.innerHTML = "";
+
+    list.forEach(tutor => {
+        container.innerHTML += `
+            <div class="card">
+                <h3>${tutor.name}</h3>
+                <p><strong>${tutor.subject}</strong> | ${tutor.location}</p>
+                <p>Mode: ${tutor.mode}</p>
+                <p>Rate: ₹${tutor.rate}/hr</p>
+                <button onclick="connect('${tutor.name}')">Connect</button>
+            </div>
+        `;
+    });
+}
+// Filter
+function filterTutors() {
+    const value = document.getElementById("subjectFilter").value;
+    if (value === "all") displayTutors(tutors);
+    else displayTutors(tutors.filter(t => t.subject === value));
+}
+// Go to request page
+function connect(name) {
+    selectedTutor = name;
+
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("requestPage").style.display = "block";
+
+    document.getElementById("tutorName").innerText = "Requesting: " + name;
+}
+// Send request
+function sendRequest() {
+    const studentName = document.getElementById("studentName").value;
+    const studentClass = document.getElementById("studentClass").value;
+    const message = document.getElementById("message").value;
+
+    if (!studentName || !studentClass || !message) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    alert(
+        "Request Sent!\n\n" +
+        "Tutor: " + selectedTutor + "\n" +
+        "Student: " + studentName + "\n" +
+        "Class: " + studentClass + "\n" +
+        "Message: " + message
+    );
+
+    goHome();
+}
+
+function goHome() {
+    document.getElementById("homePage").style.display = "block";
+    document.getElementById("requestPage").style.display = "none";
+
+    // clear form
+    document.getElementById("studentName").value = "";
+    document.getElementById("studentClass").value = "";
+    document.getElementById("message").value = "";
+}
+// Initial load
+displayTutors(tutors);
+</script>
+
+</body>
+</html>
